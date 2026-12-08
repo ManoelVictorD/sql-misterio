@@ -70,8 +70,9 @@ negação/degradação graciosa — nunca em execução liberada.
 | A2b Upgrade de segurança 2 (2026-12-08) | PASSA | Dependabot abriu 5 alertas MODERATE (minimatch ×2, vite 6.4.4→6.4.5, @vitest/mocker ×2). Corrigido na mesma passada (regra 23): vite → **6.4.6** (PR #9 mergeado), vitest → **4.1.12** (@vitest/mocker → 4.1.12 transitivo), @typescript-eslint/eslint-plugin e parser 8.18.0 → **8.75.0** (minimatch → 11.0.11 transitivo). Os PRs #10 e #11 do Dependabot conflitaram após o merge do #9 e não puderam ser atualizados pela API — o mesmo conteúdo foi aplicado direto no main com `npm install --package-lock-only` e verificado localmente (74 testes + build OK); os PRs fecham como substituídos. |
 | A3 SAST bloqueante | PASSA | Semgrep `--severity ERROR --error` + CodeQL `security-extended` (job `codeql` no CI, adicionado 2026-12-08) |
 | A4 Dependabot alerts + updates | PASSA | Habilitado via API (verificado) |
-| A4a Dependabot — deps do Semgrep (2026-12-08) | PASSA (risco tolerado e documentado) | O arquivo `.github/semgrep-requirements.txt` (ferramenta de CI, não código do projeto) expõe 6 alertas em `mcp` 1.29.0 (1 HIGH + 4 MEDIUM) e `wcmatch` 8.5.2 (1 MEDIUM). Sem correção compatível: semgrep 1.188.0 (último no PyPI) trava essas versões (`pip-compile` resolve 1.29.0/8.5.2 como máximas compatíveis) e os PRs #12/#13 do Dependabot quebrariam a instalação. Não explorável aqui: o CI só roda `semgrep scan` — nunca inicia nem conecta a servidor MCP (as 5 falhas do `mcp` exigem sessão MCP) e o `wcmatch` só casa padrões do próprio Semgrep contra arquivos do repo (sem nomes/padrões não confiáveis). Alertas dispensados com o motivo registrado; reavaliar quando sair semgrep novo. |
+| A4a Dependabot — deps do Semgrep (2026-12-08) | PASSA (arquivo removido) | O arquivo `.github/semgrep-requirements.txt` (ferramenta de CI, não código do projeto) foi criado numa tentativa de hash pinning do Semgrep e expunha 6 alertas em `mcp` 1.29.0 (1 HIGH + 4 MEDIUM) e `wcmatch` 8.5.2 (1 MEDIUM), sem correção compatível: semgrep 1.188.0 (último no PyPI) trava essas versões. **Revertido na auditoria dupla de 08/12/2026:** o arquivo foi excluído e o CI voltou ao pin de versão exato (`pipx install semgrep==1.188.0`); os 6 alertas fecham com a remoção do arquivo (verificação ao vivo após o rescan do Dependabot). O sub-item "pipCommand not pinned by hash" do Scorecard é limitação conhecida — ver seção 8. |
 | A5 Secret scanning + push protection | PASSA | Habilitado via API (verificado) |
+| A5a Padrões não-provedor + validity checks | NÃO DISPONÍVEL (plataforma) | Verificado em 08/12/2026 por API (PATCH 422/200 sem efeito) e pela interface web (sessão ManoelVictorD): as opções NÃO EXISTEM nas configurações do repositório — o GitHub só as oferece para repositórios de ORGANIZAÇÃO no plano Team com Secret Protection; este repo é de conta pessoal. NÃO tentar ligar por nenhuma rota. Compensação vigente: Gitleaks no CI (histórico completo) já varre segredos genéricos; secret scanning + push protection estão ativos. Ligá-las exigiria transferir o repo para uma organização no GitHub Team (plano pago — decisão do Manoel). |
 | A6 HTTPS em tudo | PASSA | `grep http://` vazio (exceto localhost) |
 | A7 Headers / CSP Pages | PASSA | CSP via meta; zero dependência externa (SRI N/A com motivo). `style-src 'self'` sem `'unsafe-inline'` desde 2026-12-08 (verificado: nenhum `<style>` nem `style=` no src; só `element.style` via JS, que é CSSOM e não depende de `style-src`). `script-src` mantém `'wasm-unsafe-eval'` — obrigatório para o sql.js (WebAssembly); justificativa registrada: sem ele o motor SQL não carrega. |
 | A8 Erro sem vazar informação | PASSA | `sanitizarErro` + testes |
@@ -156,3 +157,32 @@ OSV/GitHub Advisory Database, pacote por pacote, no lockfile inteiro
   autoritativa e deve permanecer verde. **Atualização:** a 3ª tentativa do
   `npm audit --audit-level=high` local completou com **exit 0** (lockfile
   já com vite 6.4.4 / vitest 4.1.11) — confirma o resultado da checagem OSV.
+
+## 8. Disposições do OSSF Scorecard (verificadas em 2026-12-08)
+
+Alertas de maturidade abertos no code scanning, com o motivo de cada um
+(nenhum é gap de código — todos documentados aqui):
+
+- `VulnerabilitiesID` — os 6 alertas do Dependabot que o compunham vinham
+  do `.github/semgrep-requirements.txt` (mcp/wcmatch) e fecham com a
+  remoção do arquivo (auditoria dupla 08/12/2026, ver A4a). Resta o
+  `GHSA-xffm-g5w8-qvg7` (LOW, ReDoS em `@eslint/plugin-kit`, dev-only):
+  sem alerta Dependabot aberto — aceito e rastreado na seção 7.
+- `PinnedDependenciesID` — o sub-item "pipCommand not pinned by hash" é
+  LIMITAÇÃO CONHECIDA: hash pinning no PyPI é incompatível com os pins
+  exatos do próprio semgrep (`mcp==1.29.0`); a mitigação é o pin de
+  versão exato (`semgrep==1.188.0`, sem range). O instalador do CI nunca
+  entra no artefato publicado.
+- `SASTID` — falso positivo conhecido: o Scorecard não detecta o SAST
+  porque nunca houve PR merged (o repo só tem push direto); o SAST roda
+  no CI (Semgrep + CodeQL `security-extended`).
+- `CodeReviewID` 0 — conflito direto com A15 (branch protection SEM
+  exigir PR, decisão explícita da baseline): a baseline prevalece.
+- `MaintainedID` 0 — baseado em tempo (só passa ~90 dias após a
+  criação, ~08/03/2027).
+- `CIIBestPracticesID` 0 — exige autocertificação do Manoel em
+  bestpractices.coreinfrastructure.org (pendente dele).
+- `FuzzingID` 0 — sem fuzzer integrado (sem OSS-Fuzz — não aplicável a
+  um jogo estático); os testes de integridade dos casos (T13, cada pista
+  resolvida de ponta a ponta) cobrem a mesma classe de defeito por
+  verificação exaustiva das entradas conhecidas.
