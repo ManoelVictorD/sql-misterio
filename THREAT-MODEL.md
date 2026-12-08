@@ -141,7 +141,7 @@ OSV/GitHub Advisory Database, pacote por pacote, no lockfile inteiro
   vitest 4.1.11 (ver A2a).
 - **Depois do upgrade (estado atual):** 6 advisories restantes, **nenhuma
   HIGH ou CRITICAL**:
-  - `GHSA-xffm-g5w8-qvg7` — LOW — ReDoS em `@eslint/plugin-kit` (dev).
+  - `GHSA-xffm-g5w8-qvg7` — LOW — ReDoS em `@eslint/plugin-kit` (dev). **CORRIGIDO em 08/12:** eslint 9.18.0 → 9.39.5 (`@eslint/plugin-kit` 0.2.8 → 0.4.1); lint + 74 testes + build verdes.
   - `GHSA-qxg6-89mg-rqv8` — MODERATE — injeção de código via mock manual
     não autenticado no Vitest (só com o servidor de UI do Vitest ouvindo).
   - `GHSA-xp26-3454-mjgp` — MODERATE — traversal no `@vitest/mocker`
@@ -165,9 +165,11 @@ Alertas de maturidade abertos no code scanning, com o motivo de cada um
 
 - `VulnerabilitiesID` — os 6 alertas do Dependabot que o compunham vinham
   do `.github/semgrep-requirements.txt` (mcp/wcmatch) e fecham com a
-  remoção do arquivo (auditoria dupla 08/12/2026, ver A4a). Resta o
-  `GHSA-xffm-g5w8-qvg7` (LOW, ReDoS em `@eslint/plugin-kit`, dev-only):
-  sem alerta Dependabot aberto — aceito e rastreado na seção 7.
+  remoção do arquivo (auditoria dupla 08/12/2026, ver A4a). O
+  `GHSA-xffm-g5w8-qvg7` (ReDoS em `@eslint/plugin-kit`, dev-only) foi
+  CORRIGIDO na auditoria de 08/12: eslint 9.18.0 → 9.39.5
+  (`@eslint/plugin-kit` 0.2.8 → 0.4.1) — o VulnerabilitiesID fecha no
+  próximo scan do Scorecard.
 - `PinnedDependenciesID` — o sub-item "pipCommand not pinned by hash" é
   LIMITAÇÃO CONHECIDA: hash pinning no PyPI é incompatível com os pins
   exatos do próprio semgrep (`mcp==1.29.0`); a mitigação é o pin de
