@@ -77,9 +77,13 @@ npm run dev     # desenvolvimento com hot reload
 ```
 
 O jogo é 100% estático: depois do build, basta servir `dist/` em qualquer
-host estático. A versão publicada está no GitHub Pages:
+host estático. A versão publicada fica no GitHub Pages:
 
 **https://manoelvictord.github.io/sql-misterio/**
+
+(O deploy é automático a cada push no `main` pelo workflow `pages.yml`,
+depois de habilitar o Pages nas configurações do repositório em
+Settings → Pages → Build and deployment → GitHub Actions.)
 
 ## Arquitetura (resumo)
 
