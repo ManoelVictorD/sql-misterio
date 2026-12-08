@@ -113,8 +113,10 @@ jobs:
           persist-credentials: false
       # Instalação com hash pinning (baseline A17): o arquivo
       # .github/semgrep-requirements.txt trava semgrep==1.188.0 e as 67
-      # dependências com --hash=sha256 (gerado via `pip download` do PyPI
-      # e validado com `pip install --dry-run --require-hashes`).
+      # dependências com --hash=sha256 para TODOS os wheels (gerado com
+      # `pip-compile --generate-hashes` — o runner usa Python 3.14 e o
+      # arquivo anterior só tinha hashes dos wheels cp312, o que quebrava
+      # a instalação). Validado com `pip install --dry-run --require-hashes`.
       - name: Instalar Semgrep (com hash pinning)
         run: python3 -m pip install --break-system-packages --require-hashes -r .github/semgrep-requirements.txt
       - name: Semgrep — varredura SAST (ERROR bloqueia) + SARIF
