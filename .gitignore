@@ -1,0 +1,21 @@
+# Dependências e artefatos gerados
+node_modules/
+dist/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# SO / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Env (nunca commitar — este projeto não usa segredo nenhum,
+# mas a regra vale para qualquer arquivo de ambiente)
+.env
+.env.*
+!.env.example
