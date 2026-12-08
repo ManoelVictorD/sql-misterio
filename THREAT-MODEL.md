@@ -65,13 +65,14 @@ negação/degradação graciosa — nunca em execução liberada.
 | Item | Status | Nota |
 |---|---|---|
 | A1 Gitleaks bloqueante | PASSA | Job no CI + local limpo |
-| A2 Audit HIGH/CRITICAL | PASSA | `npm audit --audit-level=high` local: a 1ª tentativa e a 2ª falharam com timeout no endpoint do registry (`registry.npmjs.org/-/npm/v1/security/advisories/bulk` — falha de rede do ambiente, não do projeto). A 3ª tentativa **completou com exit 0** (sem HIGH/CRITICAL). Checagem alternativa executada em 2026-12-08: consulta à base OSV/GHSA de **todos os 219 pacotes do lockfile** (`/v1/querybatch`): 0 advisories HIGH/CRITICAL restantes — só 1 LOW + 5 MODERATE (ver seção 7). O job `audit` do CI no GitHub (mesmo comando, rede do GitHub) é a verificação autoritativa. |
+| A2 Audit HIGH/CRITICAL | PASSA | `npm audit --audit-level=high` local e job `audit` do CI (mesmo comando, rede do GitHub — verificação autoritativa). Checagem OSV/GHSA de 2026-12-08 sobre todos os 219 pacotes do lockfile: 0 advisories HIGH/CRITICAL. Os 5 MODERATE restantes da 1ª checagem (minimatch ×2, vite, @vitest/mocker ×2) foram corrigidos em 2026-12-08 (ver A2b) — Dependabot sem alertas abertos após o push. |
 | A2a Upgrade de segurança (2026-12-08) | PASSA | A checagem OSV encontrou 18 advisories no vite 6.0.7 e 3 no vitest 3.0.4, incluindo HIGH/CRITICAL de dev-server — corrigido **antes do push** (regra 23): vite 6.0.7 → **6.4.4**, vitest 3.0.4 → **4.1.11** (mínimas que cobrem todos os fixes). Testes (74), lint, typecheck e build re-verificados após o upgrade. |
-| A3 SAST bloqueante | PASSA | Semgrep `--severity ERROR --error` |
+| A2b Upgrade de segurança 2 (2026-12-08) | PASSA | Dependabot abriu 5 alertas MODERATE (minimatch ×2, vite 6.4.4→6.4.5, @vitest/mocker ×2). Corrigido na mesma passada (regra 23): vite → **6.4.6** (PR #9 mergeado), vitest → **4.1.12** (@vitest/mocker → 4.1.12 transitivo), @typescript-eslint/eslint-plugin e parser 8.18.0 → **8.75.0** (minimatch → 11.0.11 transitivo). Os PRs #10 e #11 do Dependabot conflitaram após o merge do #9 e não puderam ser atualizados pela API — o mesmo conteúdo foi aplicado direto no main com `npm install --package-lock-only` e verificado localmente (74 testes + build OK); os PRs fecham como substituídos. |
+| A3 SAST bloqueante | PASSA | Semgrep `--severity ERROR --error` + CodeQL `security-extended` (job `codeql` no CI, adicionado 2026-12-08) |
 | A4 Dependabot alerts + updates | PASSA | Habilitado via API (verificado) |
 | A5 Secret scanning + push protection | PASSA | Habilitado via API (verificado) |
 | A6 HTTPS em tudo | PASSA | `grep http://` vazio (exceto localhost) |
-| A7 Headers / CSP Pages | PASSA | CSP via meta; zero dependência externa (SRI N/A com motivo) |
+| A7 Headers / CSP Pages | PASSA | CSP via meta; zero dependência externa (SRI N/A com motivo). `style-src 'self'` sem `'unsafe-inline'` desde 2026-12-08 (verificado: nenhum `<style>` nem `style=` no src; só `element.style` via JS, que é CSSOM e não depende de `style-src`). `script-src` mantém `'wasm-unsafe-eval'` — obrigatório para o sql.js (WebAssembly); justificativa registrada: sem ele o motor SQL não carrega. |
 | A8 Erro sem vazar informação | PASSA | `sanitizarErro` + testes |
 | A9 Validação de entrada | PASSA | `validateQuery` + testes adversariais |
 | A10 Resiliência a inconsistência | PASSA | Recordes corrompidos, sql.js indisponível |
@@ -79,7 +80,7 @@ negação/degradação graciosa — nunca em execução liberada.
 | A12 CI verde no main | PASSA | Verificado via API (run mais recente) |
 | A13 README + SECURITY.md | PASSA | Ambos na raiz |
 | A14 Dependências atualizadas | PASSA | Nada EOL; Node 24.22.3 pinado |
-| A15 Branch protection | NÃO PASSA — EXCEÇÃO P1 REGISTRADA | Branch protection **não está habilitada**: o endpoint `GET /branches/main/protection` retorna 404 (não configurada) e **não há helper de API disponível neste ambiente para ativá-la** (o `github_api.py` só expõe GET/POST-create/PATCH-rename; o `github_security.py` só cobre Dependabot/secret scanning). Compensação: todos os jobs de segurança do CI são bloqueantes e o push foi feito via API com diff verificado. Ação: habilitar em Settings → Branches → Branch protection rule (exigir os status checks do CI, sem exigir PR) — via interface web ou agente com acesso a PUT nesse endpoint. Prazo: próxima janela de trabalho (até 09/12/2026). Responsável: mantenedor. Gatilho de revisita: qualquer push futuro antes da ativação. |
+| A15 Branch protection | PASSA | Ativa no `main` (verificado via API em 2026-12-08): exige os jobs do CI como status checks, sem exigir PR, `enforce_admins=false`. A linha anterior ("não habilitada") estava desatualizada — a proteção foi ativada após a auditoria da noite. |
 | A16 Dependency review em PRs | PASSA | Job no CI |
 | A17 Actions fixadas por SHA | PASSA | Só SHAs; SHAs de Pages verificados via API em 2026-12-08 |
 | A18 OSSF Scorecard | PASSA | Workflow `scorecard.yml` |
@@ -101,9 +102,7 @@ negação/degradação graciosa — nunca em execução liberada.
 | A34 CI com texto não confiável / lockfiles | PASSA | Sem `pull_request_target`; `actions.lock` + verify; zizmor |
 | Seção 2 (back-end / dados) B1–B31 | N/A | Não há back-end nem dado de usuário |
 
-**Exceções registradas: 1 (P1, não bloqueante).** A15 Branch protection não
-habilitada (sem helper de API para ativar; ver a linha A15 acima). Nenhum
-item P0 em NÃO PASSA.
+**Exceções registradas: 0.** Nenhum item em NÃO PASSA.
 
 ## 5. Plano de resposta a incidente (A26)
 
