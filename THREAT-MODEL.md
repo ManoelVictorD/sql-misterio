@@ -27,7 +27,7 @@ do próprio código — que já é público por decisão.
 | T2 | O SQL do jogador atinge algo fora do jogo (outro site, outro dado) | O banco é em memória, sem servidor e sem rede: `sql.js` não tem `fetch`, não há endpoint, não há `connect-src` além de `'self'` no CSP. O pior caso é o jogador estragar o próprio banco descartável — que é recriado ao reabrir o caso | Revisão de código + teste de integração dos casos |
 | T3 | XSS via texto do caso ou do jogador renderizado na página | Toda renderização usa `textContent` / `createElement` (`src/ui/app.ts`). Não há `innerHTML` com dado em lugar nenhum do projeto; o resultado da consulta também é renderizado por `textContent` | `grep -r innerHTML src/` retorna vazio; Semgrep SAST no CI |
 | T4 | Erro do motor vaza detalhe interno | Erros do sql.js são sanitizados (`sanitizarErro`): no máximo 200 caracteres, sem caminho de arquivo; mensagem genérica ao jogador | Teste em `query.test.ts` |
-| T5 | Dependência vulnerável (sql.js, Vite, Vitest, toolchain) | `npm audit --audit-level=high` bloqueante no CI; Dependabot alerts + security updates; `package-lock.json` versionado; Trivy fs scan (CRITICAL/HIGH bloqueia) | CI verde; checagem OSV/GHSA do lockfile inteiro em 2026-12-08: 0 HIGH/CRITICAL (1 LOW + 5 MODERATE, todas dev-only — seção 7). `npm audit` local não completou nesta VM (timeout no endpoint do registry); o job de audit do CI é a verificação autoritativa |
+| T5 | Dependência vulnerável (sql.js, Vite, Vitest, toolchain) | `npm audit --audit-level=high` bloqueante no CI; Dependabot alerts + security updates; `package-lock.json` versionado; Trivy fs scan (CRITICAL/HIGH bloqueia) | Checagem OSV/GHSA do lockfile inteiro em 2026-12-08: 0 HIGH/CRITICAL (1 LOW + 5 MODERATE, todas dev-only — seção 7); `npm audit --audit-level=high` local completou na 3ª tentativa com exit 0; job `audit` do CI como verificação autoritativa |
 | T6 | Cadeia de suprimentos do CI (Action comprometida, tag movida) | Todas as Actions fixadas por **SHA completo** (A17); `.github/workflows/actions.lock` + job de verificação no CI (A34); zizmor auditando os workflows; `persist-credentials: false` nos checkouts; nenhum workflow passa texto não confiável (issue/PR) para shell ou agente | `grep uses: .github/workflows/` — só SHAs; job `lockfile` verde |
 | T7 | Segredo commitado | Gitleaks bloqueante no CI com `fetch-depth: 0` (histórico completo); secret scanning + push protection habilitados no repositório; não há segredo nenhum neste projeto por desenho | `gitleaks detect --source . --no-git` limpo em 2026-12-08; verificação via API |
 | T8 | Site servido sem CSP / com dependência externa sem SRI (Pages) | CSP restritiva via `<meta http-equiv>` no `index.html` (o Pages não permite headers customizados — compensação A7); **zero dependência externa em tempo de execução**: o `.wasm` do sql.js é empacotado pelo Vite e servido da mesma origem, sem CDN — logo não há script/style externo para aplicar SRI | Leitura do `index.html`; `grep http://` vazio; build sem URL externa |
@@ -65,7 +65,7 @@ negação/degradação graciosa — nunca em execução liberada.
 | Item | Status | Nota |
 |---|---|---|
 | A1 Gitleaks bloqueante | PASSA | Job no CI + local limpo |
-| A2 Audit HIGH/CRITICAL | PASSA (verificação alternativa + CI) | `npm audit --audit-level=high` local **não completou nesta VM**: o endpoint de auditoria do registry (`registry.npmjs.org/-/npm/v1/security/advisories/bulk`) deu timeout de rede repetidas vezes (falha do ambiente, não do projeto — o registry responde 200 em outras rotas). Verificação alternativa executada em 2026-12-08: consulta à base OSV/GHSA de **todos os 219 pacotes do lockfile** (`/v1/querybatch`): 0 advisories HIGH/CRITICAL restantes — só 1 LOW + 5 MODERATE (ver seção 7). O job `audit` do CI no GitHub (mesmo comando, rede do GitHub) é a verificação autoritativa. |
+| A2 Audit HIGH/CRITICAL | PASSA | `npm audit --audit-level=high` local: a 1ª tentativa e a 2ª falharam com timeout no endpoint do registry (`registry.npmjs.org/-/npm/v1/security/advisories/bulk` — falha de rede do ambiente, não do projeto). A 3ª tentativa **completou com exit 0** (sem HIGH/CRITICAL). Checagem alternativa executada em 2026-12-08: consulta à base OSV/GHSA de **todos os 219 pacotes do lockfile** (`/v1/querybatch`): 0 advisories HIGH/CRITICAL restantes — só 1 LOW + 5 MODERATE (ver seção 7). O job `audit` do CI no GitHub (mesmo comando, rede do GitHub) é a verificação autoritativa. |
 | A2a Upgrade de segurança (2026-12-08) | PASSA | A checagem OSV encontrou 18 advisories no vite 6.0.7 e 3 no vitest 3.0.4, incluindo HIGH/CRITICAL de dev-server — corrigido **antes do push** (regra 23): vite 6.0.7 → **6.4.4**, vitest 3.0.4 → **4.1.11** (mínimas que cobrem todos os fixes). Testes (74), lint, typecheck e build re-verificados após o upgrade. |
 | A3 SAST bloqueante | PASSA | Semgrep `--severity ERROR --error` |
 | A4 Dependabot alerts + updates | PASSA | Habilitado via API (verificado) |
@@ -79,7 +79,7 @@ negação/degradação graciosa — nunca em execução liberada.
 | A12 CI verde no main | PASSA | Verificado via API (run mais recente) |
 | A13 README + SECURITY.md | PASSA | Ambos na raiz |
 | A14 Dependências atualizadas | PASSA | Nada EOL; Node 24.22.3 pinado |
-| A15 Branch protection | PASSA | Status checks exigidos (verificado via API) |
+| A15 Branch protection | NÃO PASSA — EXCEÇÃO P1 REGISTRADA | Branch protection **não está habilitada**: o endpoint `GET /branches/main/protection` retorna 404 (não configurada) e **não há helper de API disponível neste ambiente para ativá-la** (o `github_api.py` só expõe GET/POST-create/PATCH-rename; o `github_security.py` só cobre Dependabot/secret scanning). Compensação: todos os jobs de segurança do CI são bloqueantes e o push foi feito via API com diff verificado. Ação: habilitar em Settings → Branches → Branch protection rule (exigir os status checks do CI, sem exigir PR) — via interface web ou agente com acesso a PUT nesse endpoint. Prazo: próxima janela de trabalho (até 09/12/2026). Responsável: mantenedor. Gatilho de revisita: qualquer push futuro antes da ativação. |
 | A16 Dependency review em PRs | PASSA | Job no CI |
 | A17 Actions fixadas por SHA | PASSA | Só SHAs; SHAs de Pages verificados via API em 2026-12-08 |
 | A18 OSSF Scorecard | PASSA | Workflow `scorecard.yml` |
@@ -101,7 +101,9 @@ negação/degradação graciosa — nunca em execução liberada.
 | A34 CI com texto não confiável / lockfiles | PASSA | Sem `pull_request_target`; `actions.lock` + verify; zizmor |
 | Seção 2 (back-end / dados) B1–B31 | N/A | Não há back-end nem dado de usuário |
 
-**Exceções registradas: nenhuma.** Nenhum item obrigatório em NÃO PASSA.
+**Exceções registradas: 1 (P1, não bloqueante).** A15 Branch protection não
+habilitada (sem helper de API para ativar; ver a linha A15 acima). Nenhum
+item P0 em NÃO PASSA.
 
 ## 5. Plano de resposta a incidente (A26)
 
@@ -151,4 +153,6 @@ OSV/GitHub Advisory Database, pacote por pacote, no lockfile inteiro
   entram no artefato estático publicado) e de severidade LOW/MODERATE —
   aceitas com revisão a cada upgrade de dependência. O job `audit` do CI
   (`npm audit --audit-level=high`, rede do GitHub) é a verificação
-  autoritativa e deve permanecer verde.
+  autoritativa e deve permanecer verde. **Atualização:** a 3ª tentativa do
+  `npm audit --audit-level=high` local completou com **exit 0** (lockfile
+  já com vite 6.4.4 / vitest 4.1.11) — confirma o resultado da checagem OSV.
