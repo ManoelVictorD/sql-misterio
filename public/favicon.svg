@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon do sql-misterio: ponto de interrogação dourado sobre
+       grafite — o mistério a investigar. Paleta do site: grafite
+       #292524, dourado #B45309, papel #F5F0E6. Criado em 09/12/2026:
+       o site não tinha favicon e todo navegador pedia /favicon.ico,
+       recebia 404 e registrava erro no console (A39). -->
+  <rect width="64" height="64" rx="14" fill="#292524" />
+  <text x="32" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="bold" fill="#B45309" text-anchor="middle">?</text>
+</svg>
