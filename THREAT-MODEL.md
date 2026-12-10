@@ -32,7 +32,7 @@ do próprio código — que já é público por decisão.
 | T7 | Segredo commitado | Gitleaks bloqueante no CI com `fetch-depth: 0` (histórico completo); secret scanning + push protection habilitados no repositório; não há segredo nenhum neste projeto por desenho | `gitleaks detect --source . --no-git` limpo em 2026-12-08; verificação via API |
 | T8 | Site servido sem CSP / com dependência externa sem SRI (Pages) | CSP restritiva via `<meta http-equiv>` no `index.html` (o Pages não permite headers customizados — compensação A7); **zero dependência externa em tempo de execução**: o `.wasm` do sql.js é empacotado pelo Vite e servido da mesma origem, sem CDN — logo não há script/style externo para aplicar SRI | Leitura do `index.html`; `grep http://` vazio; build sem URL externa |
 | T9 | Wasm bloqueado pelo CSP | `script-src 'self' 'wasm-unsafe-eval'` — o `'wasm-unsafe-eval'` existe **só** para permitir a compilação do WebAssembly do sql.js (o Chrome exige essa diretiva quando há CSP). Não há `'unsafe-inline'` nem `'unsafe-eval'` para JavaScript; nenhum script inline no HTML | `index.html` + teste funcional do jogo no preview |
-| T10 | Runtime desatualizado com CVE conhecida | Node pinado em `engines: >=24.22.3` e no CI (`setup-node` com `24.22.3`, release de segurança de 01/dez/2026 — A32). O projeto **não tem runtime Python** (o Python do sistema, 3.12.3, não é usado em nada do projeto) | `node --version` no CI e local |
+| T10 | Runtime desatualizado com CVE conhecida | Node pinado em `engines: >=24.24.0` e no CI (`setup-node` com `24.24.0`, release de segurança de 09/dez/2026 — A32). O projeto **não tem runtime Python** (o Python do sistema, 3.12.3, não é usado em nada do projeto) | `node --version` no CI e local |
 | T11 | Consulta do jogador trava a aba (DoS local) | Limites no motor: consulta ≤ 2.000 caracteres, resultado ≤ 100 linhas; o banco é pequeno (dezenas de linhas por tabela) | Testes de limite em `query.test.ts` |
 | T12 | Dado corrompido no `localStorage` quebra o jogo | `carregarRecordes` valida o JSON e ignora dado corrompido (retorna `{}`); `salvarRecorde` engole falha de escrita (A10) | Testes em `scoring.test.ts` |
 | T13 | Caso fica insolúvel após mudança no seed | Teste de integridade: para cada caso, cada pista é resolvida de ponta a ponta com a consulta de referência no SQLite real (`cases.test.ts`) | CI verde — 74 testes |
@@ -81,7 +81,7 @@ negação/degradação graciosa — nunca em execução liberada.
 | A11 Logs sem dados sensíveis | PASSA | Não há log com dado de jogador |
 | A12 CI verde no main | PASSA | Verificado via API (run mais recente) |
 | A13 README + SECURITY.md | PASSA | Ambos na raiz |
-| A14 Dependências atualizadas | PASSA | Nada EOL; Node 24.22.3 pinado |
+| A14 Dependências atualizadas | PASSA | Nada EOL; Node 24.24.0 pinado |
 | A15 Branch protection | PASSA | Ativa no `main` (verificado via API em 2026-12-08): exige os jobs do CI como status checks, sem exigir PR, `enforce_admins=false`. A linha anterior ("não habilitada") estava desatualizada — a proteção foi ativada após a auditoria da noite. |
 | A16 Dependency review em PRs | PASSA | Job no CI |
 | A17 Actions fixadas por SHA | PASSA | Só SHAs; SHAs de Pages verificados via API em 2026-12-08 |
@@ -99,7 +99,7 @@ negação/degradação graciosa — nunca em execução liberada.
 | A29 PWA / service worker | N/A | Não há service worker |
 | A30 Mapa OWASP | PASSA | Seção 3 acima |
 | A31 Security Advisor + teste A/B | N/A | Não há banco gerenciado nem migration |
-| A32 Runtime com patch vigente | PASSA | Node ≥ 24.22.3 pinado; sem runtime Python |
+| A32 Runtime com patch vigente | PASSA | Node ≥ 24.24.0 pinado; sem runtime Python |
 | A33 Descompactação segura | N/A | O projeto não extrai arquivos |
 | A34 CI com texto não confiável / lockfiles | PASSA | Sem `pull_request_target`; `actions.lock` + verify; zizmor |
 | Seção 2 (back-end / dados) B1–B31 | N/A | Não há back-end nem dado de usuário |

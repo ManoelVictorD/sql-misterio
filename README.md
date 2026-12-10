@@ -64,7 +64,7 @@ e amostras das tabelas.
 
 ## Como rodar
 
-Pré-requisitos: **Node.js ≥ 24.22.3** (versão com o patch de segurança
+Pré-requisitos: **Node.js ≥ 24.24.0** (versão com o patch de segurança
 vigente — ver `THREAT-MODEL.md`).
 
 ```bash
