@@ -188,3 +188,8 @@ Alertas de maturidade abertos no code scanning, com o motivo de cada um
   um jogo estático); os testes de integridade dos casos (T13, cada pista
   resolvida de ponta a ponta) cobrem a mesma classe de defeito por
   verificação exaustiva das entradas conhecidas.
+
+## Canary token — tripwire de detecção (A49, plantada 11/12/2026)
+
+- **URL:** https://canarytokens.com/terms/stuff/static/bdl3cckwdk1o8krknj0ikn3gv/submit.aspx (tipo URL, nunca credencial)
+- **Alerta:** victorduarterabelo@gmail.com — se a URL for acessada, um alerta vai para o e-mail de monitoramento.

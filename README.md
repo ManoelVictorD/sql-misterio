@@ -112,6 +112,7 @@ Modelo de ameaças em [`THREAT-MODEL.md`](THREAT-MODEL.md).
 - **CSP via meta tag** no `index.html` (GitHub Pages não permite headers
   customizados) e **nenhuma dependência externa** — o `.wasm` é empacotado
   pelo Vite e servido da mesma origem.
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/terms/stuff/static/bdl3cckwdk1o8krknj0ikn3gv/submit.aspx — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 - Encontrou uma vulnerabilidade? Veja [`SECURITY.md`](SECURITY.md).
 
 ## Roadmap
