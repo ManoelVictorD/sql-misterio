@@ -16,10 +16,10 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Acessibilidade | evidência | axe/Lighthouse no CI |
 | Visual/regressão | evidência | snapshot/screenshot na suíte |
 | Performance | evidência | orçamento/benchmark medido |
-| Carga | evidência | teste de carga no repo |
-| Estresse | evidência | teste de carga no repo |
-| Soak | evidência | teste de carga no repo |
-| Spike | evidência | teste de carga no repo |
+| Carga | GAP | GAP nomeado 15/12/2026: declaração anterior sem artefato/teste localizável — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte; GAP não é conformidade |
+| Estresse | GAP | GAP nomeado 15/12/2026: declaração anterior sem artefato/teste localizável — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte; GAP não é conformidade |
+| Soak | GAP | GAP nomeado 15/12/2026: declaração anterior sem artefato/teste localizável — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte; GAP não é conformidade |
+| Spike | GAP | GAP nomeado 15/12/2026: declaração anterior sem artefato/teste localizável — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte; GAP não é conformidade |
 | Segurança SAST | evidência | CodeQL/Semgrep bloqueante no CI (A3/A19) |
 | Segurança DAST | evidência | OWASP ZAP baseline no CI (A43) |
 | Segurança IAST | N/A | sem runtime instrumentável em produção (sem servidor hospedado próprio) |
@@ -47,4 +47,4 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: Pentest, Mutação, Snapshot, Dispositivo, Responsivo, Offline/PWA, i18n.
+GAPs abertos nesta data (revisado 15/12/2026): Carga, Estresse, Soak, Spike, Pentest, Mutação, Snapshot, Dispositivo, Responsivo, Offline/PWA, i18n.

@@ -30,6 +30,10 @@ describe('teste adversário — o validador barra o que não é leitura', () => 
     ['DROP com case diferente', 'DrOp TaBlE funcionarios;'],
     ['múltiplas instruções sem ponto-e-vírgula final', 'SELECT 1; SELECT 2'],
     ['BEGIN TRANSACTION', 'BEGIN; SELECT * FROM funcionarios;'],
+    ['sqlite_stat1 interno', 'SELECT * FROM sqlite_stat1;'],
+    ['sqlite_sequence interno', 'SELECT * FROM sqlite_sequence;'],
+    ['pragma_table_info função', "SELECT * FROM pragma_table_info('funcionarios');"],
+    ['sqlite_dbpage virtual', 'SELECT * FROM sqlite_dbpage;'],
   ];
 
   it.each(vetoresRejeitados)('%s → rejeitado', (_nome, sql) => {

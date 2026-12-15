@@ -1,3 +1,7 @@
 # Quem revisa mudanças em workflows (baseline A34: o diretório de
 # workflows está no CODEOWNERS).
 .github/workflows/ @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
