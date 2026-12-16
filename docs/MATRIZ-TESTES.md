@@ -13,9 +13,9 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Contrato/API | N/A | sem API pública nem servidor MCP |
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
 | E2E/UI | evidência | navegador real no CI (console silencioso A39/E2E) |
-| Acessibilidade | evidência | axe/Lighthouse no CI |
-| Visual/regressão | evidência | snapshot/screenshot na suíte |
-| Performance | evidência | orçamento/benchmark medido |
+| Acessibilidade | evidência | axe-core 4.14.1 real (0 critical/serious) na suite/job CI — onda 6 |
+| Visual/regressão | evidência | snapshot estrutural visual-regression versionado + teste — onda 6 (screenshot pixel segue GAP) |
+| Performance | evidência | performance budget em bytes com teto ratchet no CI — onda 6 |
 | Carga | GAP | GAP nomeado 15/12/2026: declaração anterior sem artefato/teste localizável — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte; GAP não é conformidade |
 | Estresse | GAP | GAP nomeado 15/12/2026: declaração anterior sem artefato/teste localizável — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte; GAP não é conformidade |
 | Soak | GAP | GAP nomeado 15/12/2026: declaração anterior sem artefato/teste localizável — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte; GAP não é conformidade |
@@ -27,9 +27,9 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Secret scan | evidência | Gitleaks + TruffleHog bloqueantes (A1/A42/A51) |
 | Fuzz | evidência | fuzz de parsers/entradas no CI (A46) |
 | Pentest | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Mutação | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Mutação | evidência | mutacao dirigida 3 mutantes, break 100, no CI — onda 6 |
 | Property-based | evidência | property-based na suíte |
-| Snapshot | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Snapshot | evidência | snapshot estrutural da pagina versionado — onda 6 |
 | Compatibilidade | evidência | matriz de versões no CI |
 | Dispositivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Responsivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
@@ -48,3 +48,12 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Firmware/HIL | N/A | sem firmware/hardware |
 
 GAPs abertos nesta data (revisado 15/12/2026): Carga, Estresse, Soak, Spike, Pentest, Mutação, Snapshot, Dispositivo, Responsivo, Offline/PWA, i18n.
+
+## Elevação onda 6 — 16/12/2026 (piso v2.28, regras 46-48, F61-F71)
+
+Pausa design 10:26 respeitada: nenhuma mudança visual/interface; axe/visual
+são testes sobre a UI existente. coverage thresholds 90/82/89/92 (medido engine 93,9/85,7/92,3/95,1); mutacao dirigida 3 break 100; axe+visual snapshot; perf budget; frescor N/A sem dados (casos em codigo); innerHTML zero.
+Snapshot local: coleta por tarball do HEAD remoto + .git sincronizado em
+~/workspace/github-repos após o push (verificação piso-*).
+Restante honesto: GAPs das demais camadas seguem abertos com dono/prazo;
+screenshot pixel, pentest, dispositivo e responsivo não são declarados.

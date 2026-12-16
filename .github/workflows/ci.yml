@@ -46,7 +46,11 @@ jobs:
         run: npm run typecheck
 
       - name: Testes (Vitest)
-        run: npm test
+        run: npm run test:coverage
+      - name: Mutacao dirigida + orcamento de performance (onda 6)
+        run: |
+          npm run mutation
+          npm run perf-budget
 
       - name: Build
         run: npm run build
