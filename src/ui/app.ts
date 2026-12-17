@@ -27,6 +27,7 @@ import { createCaseDatabase, runQuery, type QueryResult } from '../engine/query'
 import { carregarRecordes, pontuacaoMaxima, salvarRecorde } from '../engine/scoring';
 import { verificarPista } from '../engine/verify';
 import { carregarSqlJs } from '../sqljs';
+import { elementoCarregando, elementoErro } from './estados';
 import type { Database, SqlJsStatic } from 'sql.js';
 
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -236,7 +237,8 @@ export class App {
   private async abrirCaso(caso: Caso): Promise<void> {
     this.limpar();
     const conteudo = this.montarPagina(true);
-    conteudo.append(el('p', 'carregando', 'Abrindo o arquivo do caso — carregando o banco de evidências…'));
+    conteudo.setAttribute('aria-busy', 'true');
+    conteudo.append(elementoCarregando('Abrindo o arquivo do caso — carregando o banco de evidências…'));
     try {
       if (this.sqlJs === null) {
         this.sqlJs = await carregarSqlJs();
@@ -251,12 +253,12 @@ export class App {
       this.novoRecorde = false;
       this.renderCaso();
     } catch {
-      conteudo.replaceChildren();
-      conteudo.append(
-        el(
-          'p',
-          'carregando',
-          'Não foi possível carregar o banco de evidências neste navegador. Recarregue a página e tente de novo.',
+      conteudo.setAttribute('aria-busy', 'false');
+      conteudo.replaceChildren(
+        ...elementoErro(
+          'Não foi possível carregar o banco de evidências neste navegador. Verifique a conexão e tente de novo.',
+          'Tentar de novo',
+          () => { void this.abrirCaso(caso); },
         ),
       );
     }

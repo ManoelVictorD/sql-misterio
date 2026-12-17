@@ -30,7 +30,7 @@
   --tinta: #1c1917;
   --tinta-suave: #57534e;
   --giz: #d6d3d1;
-  --giz-fraco: #a8a29e;
+  --giz-fraco: #c9c2bb;
   --verde-arquivo: #166534;
   --serifada: Georgia, 'Times New Roman', serif;
   --mono: 'Courier New', Courier, monospace;
@@ -932,3 +932,29 @@ section,article,.card,.cartao{border-radius:4px}
 button,.botao{border-radius:4px}
 header{border-bottom:4px solid #14532d}
 table{display:block;max-width:100%;overflow-x:auto}
+
+/* Estados de UI (fechamento 17/12/2026): carregando anunciado (role=status,
+   aria-busy) com spinner que respeita prefers-reduced-motion; erro de
+   carregamento com role=alert e ação de recuperação (Tentar de novo). */
+.carregando::before {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  border: 4px solid currentColor;
+  border-top-color: transparent;
+  animation: girar-carregando 0.9s linear infinite;
+}
+@keyframes girar-carregando { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .carregando::before { animation: none; }
+}
+.erro-carregamento {
+  text-align: center;
+  padding: 60px 20px 20px;
+  font-family: var(--serifada);
+  font-size: 18px;
+  color: var(--giz);
+}
