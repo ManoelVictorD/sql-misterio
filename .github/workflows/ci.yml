@@ -13,6 +13,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 # Permissões mínimas no nível do workflow: as escritas vivem nos jobs
 # que precisam delas (zizmor: excessive-permissions quando ficam no topo).
@@ -37,7 +40,7 @@ jobs:
           cache: npm
 
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Lint
         run: npm run lint
@@ -174,7 +177,7 @@ jobs:
 
       - name: Instalar dependências e build
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run build
 
       - name: Analisar (envia SARIF automaticamente)
@@ -210,7 +213,7 @@ jobs:
           cache: npm
 
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Gerar SBOM (CycloneDX)
         run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
@@ -272,7 +275,7 @@ jobs:
           cache: npm
 
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Build
         run: npm run build
@@ -314,7 +317,7 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24.24.0
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - name: Confirmar Chrome pré-instalado no runner
         run: |
