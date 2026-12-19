@@ -65,3 +65,17 @@ visual integral verde nos 3 viewports com screenshots olhados
 desktop/tablet/mobile e comparação com os irmãos do grupo
 (nenhum template recolorido: cada repo mantém metáfora, paleta
 e composição próprias).
+
+## Auditoria 2026-12-19: CodeQL por linguagem e workflows ativos
+
+Classes novas da auditoria recorrente fechadas nesta passada:
+`wf-codeql-linguagens` e `gh-workflows-ativos`. O job CodeQL do CI virou
+matriz com todas as linguagens de código presentes no repo (`javascript-typescript`),
+`queries: security-extended` e `category: "/language:${{ matrix.language }}"`
+por linguagem; workflow `CI` reativado via API (`PUT actions/workflows/<id>/enable`) antes do push; `scripts/format-check.mjs` e `scripts/lint-real.mjs` sem race de sistema de arquivos (Dirent + descritor `O_NOFOLLOW`/`fstatSync`, sem `statSync` por caminho), verdes localmente. Nenhuma action nova: pins por SHA e
+`actions.lock` inalterados.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-06 back-end/API/segurança | PASSA | Matriz CodeQL cobre `javascript-typescript` com security-extended e category por linguagem; workflow `CI` reativado via API (`PUT actions/workflows/<id>/enable`) antes do push. |
+| AUD-09 cético | PASSA | Linguagens presentes conferidas pela árvore do repo contra a matriz declarada, sem linguagem fora da análise. |
