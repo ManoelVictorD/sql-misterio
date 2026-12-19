@@ -14,6 +14,10 @@ decora sintaxe, faz exercício solto e esquece na semana seguinte. Aqui o SQL
 que importa ("quem entrou no Cofre naquela noite?"), e a resposta vem dos
 dados. Quem investiga, aprende.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baselines/desktop-1440.png)
+
 ## Os 3 casos (sem spoiler da solução)
 
 Todos os casos são **fictícios** — pessoas, empresas e situações inventadas.
