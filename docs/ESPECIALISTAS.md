@@ -32,7 +32,7 @@ seria NÃO PASSA do próprio especialista.
 | ESP-14 QA | suíte completa + estados de UI testados | PASSA | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md). resolução ESP-14 2026-12-21: 9 linhas GAP da MATRIZ-TESTES fechadas (7 teste novo no CI, 1 evidência existente citada, 1 N/A por superfície); matriz sem GAP. |
 | ESP-15 Performance | orçamento medido (bundle/tempo) sem regressão silenciosa | gate de performance do CI verde | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
 | ESP-16 Acessibilidade | WCAG 2.2 AA via axe + foco visível + reduced-motion | axe critical/serious = 0 nos 3 viewports | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
-| ESP-17 Código limpo | lint+format+type reais no CI (A107) | sem monolito >800; TODO com dono/data | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
+| ESP-17 Código limpo | lint+format+type reais no CI (A107) | nenhum CSS acima de 800 linhas; TODO com dono/data | PASSA | CSS fatiado em 2026-12-21 (ver nota abaixo), teto e ordem travados em tests/css-monolito.test.ts; suíte + CI no HEAD desta correção |
 | ESP-18 Docs/DX | README executável + CHANGELOG + docs de arquitetura | comando do README roda como escrito | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
 | ESP-19 Release/supply chain | lockfile, SBOM/assinatura onde aplicável, actions fixadas por SHA | artefato rastreável ao HEAD | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
 | ESP-20 Observabilidade | erro visível ao usuário e log sem PII | falha nunca é silenciosa | PASSA | referência: arsenal/baseline da disciplina; decisão: corrigir na raiz neste fechamento; evidência: gate visual + suíte + CI no HEAD de fechamento (ver docs/AUDITORIA-ESPECIALIZADA.md) |
@@ -44,3 +44,17 @@ seria NÃO PASSA do próprio especialista.
 - N/A por superfície inexistente nomeada: authelia: sem conta; turf: sem mapa; kyverno: sem K8s; tradingview: sem série; lvgl: sem embarcado.
 - Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) NÃO é referência aprovada e não foi usada.
 - Testes antecipatórios inseridos: metamórfico (dica/erro nunca aumentam pontos), combinatorial (escrita recusada em qualquer forma) (suíte do repo).
+
+## Correção ESP-17 (2026-12-21): CSS fatiado, declaração corrigida
+
+A varredura semanal de 2026-12-21 reprovou este repo: o
+`src/style.css` tinha 960 linhas, acima do teto de 800, e a linha
+ESP-17 acima declarava o contrário. Correção aplicada na mesma
+passada: o CSS foi fatiado em `src/style-base.css` (378 linhas: topo,
+layout e tela inicial), `src/style-caso.css` (449 linhas: tela do
+caso) e `src/style-relatorio.css` (133 linhas: relatório final e
+estados de UI). O `src/style.css` virou a entrada da cascata, com
+7 linhas; o Vite resolve os imports na ordem original e gera um
+único CSS no build. Prova de equivalência: a concatenação das três
+fatias reproduz o arquivo original byte a byte (diff vazio) e
+`tests/css-monolito.test.ts` trava o teto e a ordem dos imports.

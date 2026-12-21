@@ -1,0 +1,378 @@
+/**
+ * SQL Mistério — identidade visual própria: noir de detetive.
+ *
+ * Paleta (do projeto, nunca a da Armadaine):
+ *   grafite        #292524  — fundo, moldura do arquivo
+ *   grafite-claro  #44403C  — painéis escuros
+ *   vermelho       #B91C1C  — carimbo, alerta, acusação
+ *   papel          #F5F0E6  — fundo dos cartões de evidência
+ *   papel-escuro   #E7DFCE  — bordas e divisórias do papel
+ *   dourado-escuro #92400E  — selos, números de caso, detalhes
+ *   tinta          #1C1917  — texto sobre papel
+ *   tinta-suave    #57534E  — texto secundário sobre papel
+ *   giz            #D6D3D1  — texto secundário sobre grafite
+ *
+ * Tipografia: serifada de arquivo (Georgia) para títulos e narrativa,
+ * monoespaçada para SQL e resultados. Nada de fonte externa (CSP 'self').
+ */
+
+:root {
+  --grafite: #292524;
+  --grafite-claro: #44403c;
+  --grafite-linha: #57534e;
+  --vermelho: #b91c1c;
+  --vermelho-escuro: #7f1d1d;
+  --papel: #f5f0e6;
+  --papel-escuro: #e7dfce;
+  --papel-manchado: #efe7d6;
+  --dourado: #92400e;
+  --dourado-claro: #b45309;
+  --tinta: #1c1917;
+  --tinta-suave: #57534e;
+  --giz: #d6d3d1;
+  --giz-fraco: #c9c2bb;
+  --verde-arquivo: #166534;
+  --serifada: Georgia, 'Times New Roman', serif;
+  --mono: 'Courier New', Courier, monospace;
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--grafite);
+  color: var(--papel);
+  font-family: var(--sans);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--dourado-claro);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* ---------- topo ---------- */
+
+.topo {
+  border-bottom: 3px double var(--dourado);
+  padding: 18px 24px 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topo-marca {
+  font-family: var(--serifada);
+  font-size: 28px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--papel);
+  margin: 0;
+}
+
+.topo-marca .lupa {
+  color: var(--vermelho);
+}
+
+.topo-sub {
+  font-family: var(--serifada);
+  font-style: italic;
+  color: var(--giz-fraco);
+  font-size: 14px;
+  margin: 0;
+}
+
+.topo-acao {
+  background: transparent;
+  color: var(--papel);
+  border: 1px solid var(--giz-fraco);
+  padding: 8px 14px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.topo-acao:hover {
+  border-color: var(--papel);
+}
+
+/* ---------- layout geral ---------- */
+
+.conteudo {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+.rodape {
+  border-top: 1px solid var(--grafite-linha);
+  padding: 18px 24px;
+  color: var(--giz-fraco);
+  font-size: 13px;
+  text-align: center;
+}
+
+.rodape p {
+  margin: 4px 0;
+}
+
+/* ---------- tela inicial ---------- */
+
+.apresentacao {
+  text-align: center;
+  padding: 26px 12px 8px;
+}
+
+.apresentacao h2 {
+  font-family: var(--serifada);
+  font-size: clamp(26px, 4.5vw, 40px);
+  font-weight: 400;
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+
+.apresentacao h2 em {
+  color: var(--vermelho);
+  font-style: normal;
+  border-bottom: 2px solid var(--vermelho);
+}
+
+.apresentacao p {
+  color: var(--giz);
+  max-width: 640px;
+  margin: 0 auto 8px;
+  font-size: 16px;
+}
+
+.como-jogar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 30px 0;
+}
+
+.passo {
+  border: 1px solid var(--grafite-linha);
+  background: var(--grafite-claro);
+  padding: 16px;
+}
+
+.passo-numero {
+  font-family: var(--serifada);
+  font-size: 30px;
+  color: var(--dourado-claro);
+  line-height: 1;
+}
+
+.passo h3 {
+  font-family: var(--serifada);
+  font-size: 17px;
+  margin: 8px 0 4px;
+  font-weight: 400;
+}
+
+.passo p {
+  margin: 0;
+  color: var(--giz);
+  font-size: 14px;
+}
+
+.secao-titulo {
+  font-family: var(--serifada);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--grafite-linha);
+  padding-bottom: 8px;
+  margin: 34px 0 18px;
+}
+
+.secao-titulo .dourado {
+  color: var(--dourado-claro);
+}
+
+.grade-casos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.cartao-caso {
+  background: var(--papel);
+  color: var(--tinta);
+  border: 1px solid var(--papel-escuro);
+  border-top: 6px solid var(--vermelho);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.cartao-caso::after {
+  content: 'ARQUIVO Nº ' attr(data-numero);
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--dourado);
+  letter-spacing: 0.08em;
+}
+
+.cartao-caso h3 {
+  font-family: var(--serifada);
+  font-size: 24px;
+  font-weight: 400;
+  margin: 18px 0 0;
+  line-height: 1.15;
+}
+
+.cartao-caso .subtitulo {
+  color: var(--tinta-suave);
+  font-size: 14px;
+  margin: 0;
+  font-style: italic;
+  font-family: var(--serifada);
+}
+
+.cartao-caso .local {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dourado);
+  margin: 0;
+}
+
+.cartao-caso .meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0 0;
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 12px;
+  padding: 3px 9px;
+  border: 1px solid var(--tinta-suave);
+  color: var(--tinta-suave);
+  letter-spacing: 0.04em;
+}
+
+.etiqueta.dificuldade {
+  border-color: var(--vermelho);
+  color: var(--vermelho);
+  font-weight: 700;
+}
+
+.cartao-caso .conceitos {
+  font-size: 13px;
+  color: var(--tinta-suave);
+  margin: 0;
+}
+
+.cartao-caso .conceitos code {
+  font-family: var(--mono);
+  background: var(--papel-escuro);
+  padding: 1px 5px;
+  color: var(--tinta);
+}
+
+.botao {
+  display: inline-block;
+  background: var(--vermelho);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+.botao:hover {
+  background: var(--vermelho-escuro);
+}
+
+.botao.secundario {
+  background: transparent;
+  color: var(--papel);
+  border: 1px solid var(--giz-fraco);
+  font-weight: 400;
+}
+
+.botao.secundario:hover {
+  border-color: var(--papel);
+  background: transparent;
+}
+
+.botao.dourado {
+  background: var(--dourado);
+}
+
+.botao.dourado:hover {
+  background: #7c2d12;
+}
+
+.botao:disabled {
+  background: var(--grafite-linha);
+}
+
+.recorde-linha {
+  font-size: 13px;
+  color: var(--dourado);
+  font-family: var(--mono);
+  margin: 0;
+}
+
+.recordes {
+  background: var(--grafite-claro);
+  border: 1px solid var(--grafite-linha);
+  padding: 18px 20px;
+}
+
+.recordes ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--giz);
+}
+
+.recordes li {
+  margin: 4px 0;
+}
+
+.recordes .sem-recorde {
+  color: var(--giz-fraco);
+  font-style: italic;
+}
+

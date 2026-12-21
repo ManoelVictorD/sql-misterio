@@ -11,7 +11,7 @@ import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-const CFG = {"repo": "sql-misterio", "rootRel": "..", "html": "index.html", "cssFiles": ["a11y-elevacao.css", "src/style.css"], "dataFiles": [], "storageKeys": [], "sw": [], "manifest": [], "enginesNode": ">=24.24.0", "snapshotFile": null, "budgetGzip": 0};
+const CFG = {"repo": "sql-misterio", "rootRel": "..", "html": "index.html", "cssFiles": ["a11y-elevacao.css", "src/style.css", "src/style-base.css", "src/style-caso.css", "src/style-relatorio.css"], "dataFiles": [], "storageKeys": [], "sw": [], "manifest": [], "enginesNode": ">=24.24.0", "snapshotFile": null, "budgetGzip": 0};
 const ROOT = process.env.ESP14_ROOT
   ? resolve(process.env.ESP14_ROOT)
   : resolve(dirname(fileURLToPath(import.meta.url)), CFG.rootRel);
