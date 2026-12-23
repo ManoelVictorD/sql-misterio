@@ -2,3 +2,44 @@
 .skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
 .skip-link:focus{left:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Cores forcadas (ESP-16): pista liberada, pista bloqueada, acusado errado, sucesso e erro da consulta nao dependem so da cor; liberada ganha borda cheia, bloqueada tracejada e erro borda forte. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, input[type="button"], input[type="submit"] {
+    background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, input:disabled, select:disabled {
+    color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link, .pular { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  ::selection { background: Highlight; color: HighlightText; }
+  .card, .cartao, .cartao-caso, .painel, .painel-caso, .relatorio,
+  .suspeito { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .botao, .botao-acusar, .amostra-botao, .secundario {
+    background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; }
+  .botao-acusar { border: 2px solid ButtonText; font-weight: bold; }
+  .pista-item { border: 1px solid CanvasText; }
+  .bloqueada { border: 1px dashed GrayText; color: GrayText; }
+  .resolvida, .sucesso, .solucao-revelada { border: 1px solid CanvasText;
+    font-weight: bold; }
+  .acusado-errado, .erro, .erro-carregamento { border: 2px solid Highlight;
+    font-weight: bold; text-decoration: underline; }
+  .carregando, .sem-resultado { border: 1px dashed CanvasText; }
+  .aviso { border: 2px solid Highlight; }
+  .etiqueta, .carimbo, .dificuldade, .pista-estado {
+    border: 1px solid CanvasText; }
+  .atual, [aria-current="true"] { background: Highlight;
+    color: HighlightText; border: 2px solid Highlight; font-weight: bold; }
+  .editor-sql, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  th, td { border: 1px solid CanvasText; }
+}
