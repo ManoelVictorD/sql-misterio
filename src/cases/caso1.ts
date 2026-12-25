@@ -17,15 +17,15 @@ export const caso1: Caso = {
   subtitulo: 'Um notebook some da sala do Cofre. A porta só abre com crachá.',
   dificuldade: 1,
   dificuldadeRotulo: 'Iniciante',
-  local: 'Startup Vetor Labs — Belo Horizonte/MG',
+  local: 'Startup Vetor Labs, Belo Horizonte/MG',
   briefing:
     'Sexta-feira, 20 de novembro de 2026. O diretor financeiro da Vetor Labs ' +
-    'chegou às 8h e encontrou a sala do Cofre aberta — e o notebook dele, com a ' +
+    'chegou às 8h e encontrou a sala do Cofre aberta, e o notebook dele, com a ' +
     'folha de pagamento do mês, sumiu. A porta só abre com crachá, e o registro ' +
     'de acessos guarda cada entrada e saída. Alguém entrou lá naquela noite. ' +
-    'Descubra quem — com SQL.',
+    'Descubra quem, com SQL.',
   conceitos: ['SELECT', 'WHERE', 'LIKE', 'ORDER BY', 'LIMIT', 'JOIN'],
-  tempoEstimado: '15–20 min',
+  tempoEstimado: '15 a 20 min',
   ddl: [
     'CREATE TABLE funcionarios (',
     '  id INTEGER PRIMARY KEY,',
@@ -75,7 +75,7 @@ export const caso1: Caso = {
   tabelas: [
     {
       nome: 'funcionarios',
-      descricao: 'Quem trabalha na Vetor Labs — e quem estava de férias.',
+      descricao: 'Quem trabalha na Vetor Labs, e quem estava de férias.',
       colunas: [
         { nome: 'id', tipo: 'INTEGER', descricao: 'Identificador do funcionário' },
         { nome: 'nome', tipo: 'TEXT', descricao: 'Nome completo' },
@@ -147,7 +147,7 @@ export const caso1: Caso = {
         'Seis acessos ao Cofre naquela noite. Mas qual foi o ÚLTIMO? ' +
         'Quem saiu por último levou o notebook.',
       pergunta:
-        'Qual foi o último acesso ao Cofre em 20/11/2026? Traga funcionario_id, data_hora e tipo — só o último registro.',
+        'Qual foi o último acesso ao Cofre em 20/11/2026? Traga funcionario_id, data_hora e tipo, só o último registro.',
       conceito: 'ORDER BY + LIMIT',
       colunasEsperadas: [
         { nome: 'funcionario_id', valores: [3] },
@@ -169,7 +169,7 @@ export const caso1: Caso = {
       titulo: 'O crachá de quem estava de férias',
       narrativa:
         'O último acesso foi com o crachá da Camila Rocha (funcionario_id 3), ' +
-        'às 22:03. Mas a Camila estava de férias naquela semana — confira na ' +
+        'às 22:03. Mas a Camila estava de férias naquela semana, confira na ' +
         'tabela funcionarios. Um crachá de férias sendo usado à noite é o ' +
         'primeiro fio solto do caso.',
       pergunta:
@@ -219,11 +219,11 @@ export const caso1: Caso = {
   culpadoId: 's2',
   resolucao:
     'Rafael Monteiro pegou o crachá reserva de Camila Rocha no Guarda-volumes ' +
-    'às 21:05 — ela estava de férias e ninguém sentiria falta. Com o crachá ' +
+    'às 21:05, ela estava de férias e ninguém sentiria falta. Com o crachá ' +
     'dela, entrou no Cofre às 21:47 e saiu às 22:03 levando o notebook do ' +
     'diretor financeiro. O registro de acessos não mente: o crachá era da ' +
     'Camila, mas quem estava no prédio naquela hora era o Rafael. O notebook ' +
     'foi encontrado depois na mochila dele, no armário do vestiário.',
   prova:
-    'O crachá de Camila Rocha (de férias) entrou no Cofre às 21:47 — e Rafael Monteiro foi o único a visitar o Guarda-volumes naquela noite, às 21:05.',
+    'O crachá de Camila Rocha (de férias) entrou no Cofre às 21:47, e Rafael Monteiro foi o único a visitar o Guarda-volumes naquela noite, às 21:05.',
 };

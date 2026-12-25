@@ -15,18 +15,18 @@ export const caso3: Caso = {
   id: 'golpe-no-condominio',
   numero: 3,
   titulo: 'O golpe no condomínio',
-  subtitulo: 'Boletos falsos, conta estranha — e alguém por dentro do sistema.',
+  subtitulo: 'Boletos falsos, conta estranha, e alguém por dentro do sistema.',
   dificuldade: 3,
   dificuldadeRotulo: 'Avançado',
-  local: 'Edifício Vista Alegre — Belo Horizonte/MG',
+  local: 'Edifício Vista Alegre, Belo Horizonte/MG',
   briefing:
     'Dezembro de 2026. Três moradores do Edifício Vista Alegre pagaram o ' +
-    'boleto do condomínio — R$ 1.850, o dobro da taxa normal de R$ 950 — ' +
+    'boleto do condomínio, R$ 1.850, o dobro da taxa normal de R$ 950, ' +
     'para uma conta que NÃO é a do condomínio. O síndico jura que não mudou ' +
     'nada. Os boletos, os pagamentos e o registro da portaria contam a ' +
     'história completa. Encontre quem emitiu os boletos falsos.',
   conceitos: ['<>', 'JOIN duplo', 'GROUP BY', 'HAVING', 'COUNT', 'Subconsulta'],
-  tempoEstimado: '25–35 min',
+  tempoEstimado: '25 a 35 min',
   ddl: [
     'CREATE TABLE moradores (',
     '  id INTEGER PRIMARY KEY,',
@@ -89,10 +89,10 @@ export const caso3: Caso = {
     "INSERT INTO acessos_portaria VALUES (1, 'Sérgio Ramos', '2026-11-28 09:15', 'Entrega de documentos na administradora');",
     "INSERT INTO acessos_portaria VALUES (2, 'Sérgio Ramos', '2026-11-30 14:40', 'Retirada de correspondência');",
     "INSERT INTO acessos_portaria VALUES (3, 'Sérgio Ramos', '2026-12-02 10:05', 'Visita ao síndico');",
-    "INSERT INTO acessos_portaria VALUES (4, 'João Pedro', '2026-12-01 07:00', 'Início do turno — porteiro');",
-    "INSERT INTO acessos_portaria VALUES (5, 'Entregador Mercado Livre', '2026-12-02 11:30', 'Entrega — ap 205');",
-    "INSERT INTO acessos_portaria VALUES (6, 'Patrícia Melo', '2026-11-27 16:20', 'Reunião com o síndico — administradora');",
-    "INSERT INTO acessos_portaria VALUES (7, 'Técnico de internet', '2026-12-03 09:00', 'Instalação — ap 108');",
+    "INSERT INTO acessos_portaria VALUES (4, 'João Pedro', '2026-12-01 07:00', 'Início do turno, porteiro');",
+    "INSERT INTO acessos_portaria VALUES (5, 'Entregador Mercado Livre', '2026-12-02 11:30', 'Entrega, ap 205');",
+    "INSERT INTO acessos_portaria VALUES (6, 'Patrícia Melo', '2026-11-27 16:20', 'Reunião com o síndico, administradora');",
+    "INSERT INTO acessos_portaria VALUES (7, 'Técnico de internet', '2026-12-03 09:00', 'Instalação, ap 108');",
     "INSERT INTO acessos_portaria VALUES (8, 'Sérgio Ramos', '2026-12-04 08:50', 'Entrega de boletos impressos');",
   ].join('\n'),
   tabelas: [
@@ -115,7 +115,7 @@ export const caso3: Caso = {
         { nome: 'valor', tipo: 'REAL', descricao: 'Valor do boleto em reais (a taxa normal é 950)' },
         { nome: 'vencimento', tipo: 'TEXT', descricao: "Data de vencimento 'AAAA-MM-DD'" },
         { nome: 'codigo_barras', tipo: 'TEXT', descricao: 'Código de barras do boleto' },
-        { nome: 'conta_destino', tipo: 'TEXT', descricao: 'Conta que recebe o pagamento — a oficial é 001-12345-6' },
+        { nome: 'conta_destino', tipo: 'TEXT', descricao: 'Conta que recebe o pagamento, a oficial é 001-12345-6' },
         { nome: 'status', tipo: 'TEXT', descricao: "'pago' ou 'pendente'" },
         { nome: 'emitido_por', tipo: 'TEXT', descricao: "Quem emitiu: 'sistema' ou o nome de quem emitiu manualmente" },
       ],
@@ -148,7 +148,7 @@ export const caso3: Caso = {
       titulo: 'Boletos fora do padrão',
       narrativa:
         'A taxa normal do condomínio é R$ 950. Três moradores pagaram R$ 1.850. ' +
-        'E há um boleto de R$ 1.200 que pode ser só uma multa — ou não. ' +
+        'E há um boleto de R$ 1.200 que pode ser só uma multa, ou não. ' +
         'Liste tudo que foge do padrão.',
       pergunta:
         'Liste os boletos com valor diferente de R$ 950: morador_id e valor.',
@@ -170,7 +170,7 @@ export const caso3: Caso = {
       id: 'c3p2',
       titulo: 'Para onde foi o dinheiro?',
       narrativa:
-        'Quatro boletos fora do padrão. Mas pagar boleto é uma coisa — o ' +
+        'Quatro boletos fora do padrão. Mas pagar boleto é uma coisa, o ' +
         'dinheiro cair na conta certa é outra. A conta oficial do condomínio ' +
         'é 001-12345-6. Confira para onde foram os pagamentos.',
       pergunta:
@@ -197,7 +197,7 @@ export const caso3: Caso = {
         'pergunta é: quem EMITIU esses boletos? Agrupe os boletos por ' +
         'emitente e conta de destino, e mostre só os grupos com mais de um boleto.',
       pergunta:
-        'Agrupe os boletos por emitido_por e conta_destino, mostrando a quantidade de cada grupo — só os grupos com mais de 1 boleto.',
+        'Agrupe os boletos por emitido_por e conta_destino, mostrando a quantidade de cada grupo, só os grupos com mais de 1 boleto.',
       conceito: 'GROUP BY + HAVING + COUNT',
       colunasEsperadas: [
         { nome: 'emitido_por', valores: ['S. Ramos', 'sistema'] },
@@ -220,7 +220,7 @@ export const caso3: Caso = {
       narrativa:
         'O grupo suspeito é claro: "S. Ramos" emitiu 3 boletos para a conta ' +
         '033-98765-4. Falta fechar o círculo: quais moradores receberam ' +
-        'boletos emitidos por ele? Use uma subconsulta — uma pergunta dentro ' +
+        'boletos emitidos por ele? Use uma subconsulta, uma pergunta dentro ' +
         'da outra.',
       pergunta:
         'Quais moradores receberam boletos emitidos por "S. Ramos"? Use uma subconsulta (SELECT dentro do WHERE). Traga o nome.',
@@ -241,17 +241,17 @@ export const caso3: Caso = {
   ],
   suspeitos: [
     { id: 's1', nome: 'Sérgio Ramos', papel: 'Ex-funcionário da administradora', descricao: 'Trabalhou na administradora do condomínio até outubro. Esteve na portaria 4 vezes na semana dos boletos falsos.' },
-    { id: 's2', nome: 'Roberto Almeida', papel: 'Síndico', descricao: 'Síndico do prédio. Pagou um boleto de R$ 1.200 — taxa mais multa por atraso.' },
+    { id: 's2', nome: 'Roberto Almeida', papel: 'Síndico', descricao: 'Síndico do prédio. Pagou um boleto de R$ 1.200, taxa mais multa por atraso.' },
     { id: 's3', nome: 'Patrícia Melo', papel: 'Gerente da administradora', descricao: 'Gerente atual da administradora. Esteve no prédio em 27/11 para uma reunião com o síndico.' },
-    { id: 's4', nome: 'João Pedro', papel: 'Porteiro', descricao: 'Porteiro do turno da manhã. Registra todos os acessos — inclusive os do Sérgio.' },
-    { id: 's5', nome: 'Fernanda Lopes', papel: 'Moradora — ap 302, bloco B', descricao: 'Uma das três vítimas do boleto falso. Pagou R$ 1.850 em 04/12.' },
+    { id: 's4', nome: 'João Pedro', papel: 'Porteiro', descricao: 'Porteiro do turno da manhã. Registra todos os acessos, inclusive os do Sérgio.' },
+    { id: 's5', nome: 'Fernanda Lopes', papel: 'Moradora, ap 302, bloco B', descricao: 'Uma das três vítimas do boleto falso. Pagou R$ 1.850 em 04/12.' },
   ],
   culpadoId: 's1',
   resolucao:
-    'Sérgio Ramos foi demitido da administradora em outubro de 2026 — mas ' +
+    'Sérgio Ramos foi demitido da administradora em outubro de 2026, mas ' +
     'manteve o acesso ao sistema de emissão de boletos. Na última semana de ' +
     'novembro, ele gerou 3 boletos de R$ 1.850 (o dobro da taxa) com a conta ' +
-    'de destino 033-98765-4 — a conta dele — e os entregou impressos na ' +
+    'de destino 033-98765-4, a conta dele, e os entregou impressos na ' +
     'portaria em 04/12, dizendo que eram "a segunda via corrigida". Ana ' +
     'Beatriz, Carlos Mendes e Fernanda Lopes pagaram: R$ 5.550 desviados. O ' +
     'registro da portaria mostra Sérgio no prédio 4 vezes naquela semana, ' +
@@ -259,5 +259,5 @@ export const caso3: Caso = {
     'síndico trocou as senhas do sistema, a administradora ressarciu os ' +
     'moradores e o caso foi para a delegacia.',
   prova:
-    '"S. Ramos" emitiu os 3 boletos de R$ 1.850 para a conta 033-98765-4 — e Sérgio Ramos esteve na portaria 4 vezes na semana dos boletos, inclusive entregando os boletos impressos em 04/12.',
+    '"S. Ramos" emitiu os 3 boletos de R$ 1.850 para a conta 033-98765-4, e Sérgio Ramos esteve na portaria 4 vezes na semana dos boletos, inclusive entregando os boletos impressos em 04/12.',
 };

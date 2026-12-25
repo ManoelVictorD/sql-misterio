@@ -85,7 +85,7 @@ export class App {
     marca.append(document.createTextNode('SQL '));
     const lupa = el('span', 'lupa', 'MISTÉRIO');
     marca.append(lupa);
-    const sub = el('p', 'topo-sub', 'Departamento de Investigações — aprenda SQL resolvendo crimes.');
+    const sub = el('p', 'topo-sub', 'Departamento de Investigações, aprenda SQL resolvendo crimes.');
     const esquerda = el('div');
     esquerda.append(marca, sub);
     topo.append(esquerda);
@@ -106,7 +106,7 @@ export class App {
     const p1 = el(
       'p',
       undefined,
-      'SQL Mistério — jogo educativo. Todos os casos, pessoas, empresas e cidades são fictícios. Qualquer semelhança com a realidade é coincidência.',
+      'SQL Mistério, jogo educativo. Todos os casos, pessoas, empresas e cidades são fictícios. Qualquer semelhança com a realidade é coincidência.',
     );
     const p2 = el(
       'p',
@@ -144,7 +144,7 @@ export class App {
       el(
         'p',
         undefined,
-        'Aprender SQL decorando sintaxe não fixa nada. Aqui você investiga: cada consulta revela uma pista, cada pista aproxima você do culpado. Três casos brasileiros, três crimes, um detetive — você.',
+        'Aprender SQL decorando sintaxe não fixa nada. Aqui você investiga: cada consulta revela uma pista, cada pista aproxima você do culpado. Três casos brasileiros, três crimes, um detetive, você.',
       ),
     );
     conteudo.append(ap);
@@ -152,7 +152,7 @@ export class App {
     const passos = el('div', 'como-jogar');
     const dadosPassos: Array<[string, string, string]> = [
       ['1', 'Leia o briefing', 'Cada caso começa com um crime e um banco de dados cheio de registros.'],
-      ['2', 'Interrogue os dados', 'Escreva SQL no editor e execute de verdade — o banco responde na hora.'],
+      ['2', 'Interrogue os dados', 'Escreva SQL no editor e execute de verdade, o banco responde na hora.'],
       ['3', 'Resolva as pistas', 'A consulta certa revela a próxima pista. Dicas custam pontos.'],
       ['4', 'Acuse o culpado', 'Com a pista decisiva em mãos, aponte o culpado e leia o veredito.'],
     ];
@@ -164,7 +164,7 @@ export class App {
     conteudo.append(passos);
 
     const tituloCasos = el('h2', 'secao-titulo');
-    tituloCasos.append(document.createTextNode('Arquivos abertos — '), el('span', 'dourado', 'escolha um caso'));
+    tituloCasos.append(document.createTextNode('Arquivos abertos, '), el('span', 'dourado', 'escolha um caso'));
     conteudo.append(tituloCasos);
 
     const recordes = carregarRecordes(typeof localStorage !== 'undefined' ? localStorage : null);
@@ -238,7 +238,7 @@ export class App {
     this.limpar();
     const conteudo = this.montarPagina(true);
     conteudo.setAttribute('aria-busy', 'true');
-    conteudo.append(elementoCarregando('Abrindo o arquivo do caso — carregando o banco de evidências…'));
+    conteudo.append(elementoCarregando('Abrindo o arquivo do caso, carregando o banco de evidências…'));
     try {
       if (this.sqlJs === null) {
         this.sqlJs = await carregarSqlJs();
@@ -288,7 +288,7 @@ export class App {
     const cab = el('div', 'cabecalho-caso');
     const tituloBloco = el('div');
     tituloBloco.append(
-      el('h2', undefined, `Caso ${String(caso.numero).padStart(2, '0')} — ${caso.titulo}`),
+      el('h2', undefined, `Caso ${String(caso.numero).padStart(2, '0')}, ${caso.titulo}`),
       el('p', 'local', caso.local),
     );
     const placar = el('div', 'placar');
@@ -474,7 +474,7 @@ export class App {
       el(
         'p',
         undefined,
-        'As pistas só avançam em ordem: resolva a atual para liberar a próxima. A última pista é a decisiva — sem ela, ninguém pode ser acusado.',
+        'As pistas só avançam em ordem: resolva a atual para liberar a próxima. A última pista é a decisiva, sem ela, ninguém pode ser acusado.',
       ),
     );
   }
@@ -492,7 +492,7 @@ export class App {
         el(
           'p',
           undefined,
-          'O quebra-cabeça está completo. Vá aos suspeitos e faça a sua acusação — escolha com cuidado: cada acusação errada custa 25 pontos.',
+          'O quebra-cabeça está completo. Vá aos suspeitos e faça a sua acusação, escolha com cuidado: cada acusação errada custa 25 pontos.',
         ),
       );
       const btnDica = document.getElementById('botao-dica');
@@ -504,7 +504,7 @@ export class App {
     titulo.append(
       document.createTextNode('Pista '),
       el('span', 'numero-pista', `${indice}/${caso.pistas.length}`),
-      document.createTextNode(` — ${atual.titulo}`),
+      document.createTextNode(`, ${atual.titulo}`),
     );
     painel.append(
       titulo,
@@ -522,14 +522,14 @@ export class App {
     const painel = document.getElementById('painel-suspeitos');
     if (caso === null || estado === null || painel === null) return;
     painel.replaceChildren();
-    painel.append(el('h3', undefined, 'Suspeitos — depoimentos'));
+    painel.append(el('h3', undefined, 'Suspeitos, depoimentos'));
     const liberada = pistaDecisivaResolvida(caso, estado);
     if (!liberada) {
       painel.append(
         el(
           'p',
           undefined,
-          'A acusação só abre depois da pista decisiva. Leia os depoimentos enquanto investiga — um deles está mentindo.',
+          'A acusação só abre depois da pista decisiva. Leia os depoimentos enquanto investiga, um deles está mentindo.',
         ),
       );
     }
@@ -542,7 +542,7 @@ export class App {
         el('p', undefined, suspeito.descricao),
       );
       if (errado) {
-        caixa.append(el('p', undefined, '✗ Já acusado — as provas não fecharam contra esta pessoa.'));
+        caixa.append(el('p', undefined, '✗ Já acusado, as provas não fecharam contra esta pessoa.'));
       } else if (liberada && !estado.concluido) {
         const btn = el('button', 'botao-acusar', 'Acusar esta pessoa');
         btn.type = 'button';
@@ -561,7 +561,7 @@ export class App {
     const resultado = this.resultadoAtual;
     if (resultado === null) {
       painel.append(
-        el('p', 'sem-resultado', 'Nenhuma consulta executada ainda. O resultado aparece aqui — e, se responder à pista atual, a pista é marcada como resolvida.'),
+        el('p', 'sem-resultado', 'Nenhuma consulta executada ainda. O resultado aparece aqui, e, se responder à pista atual, a pista é marcada como resolvida.'),
       );
       return;
     }
@@ -590,7 +590,7 @@ export class App {
       el(
         'p',
         'truncado',
-        `${resultado.rows.length} linha(s) exibida(s)${resultado.truncated ? ' — resultado limitado a 100 linhas' : ''}.`,
+        `${resultado.rows.length} linha(s) exibida(s)${resultado.truncated ? ', resultado limitado a 100 linhas' : ''}.`,
       ),
     );
   }
@@ -621,7 +621,7 @@ export class App {
     caixa.style.display = 'block';
     caixa.replaceChildren();
     caixa.append(
-      el('h4', undefined, `Dica ${dica.nivel} de 3 — custa pontos, use com juízo`),
+      el('h4', undefined, `Dica ${dica.nivel} de 3, custa pontos, use com juízo`),
       el('p', undefined, dica.texto),
     );
   }
@@ -645,7 +645,7 @@ export class App {
     this.atualizarResultados();
     const atual = pistaAtual(caso, estado);
     if (atual === null) {
-      this.mostrarFeedback('aviso', 'Consulta executada. Todas as pistas já foram resolvidas — faça a sua acusação.');
+      this.mostrarFeedback('aviso', 'Consulta executada. Todas as pistas já foram resolvidas, faça a sua acusação.');
       return;
     }
     const verificacao = verificarPista(saida.result, atual);
@@ -738,7 +738,7 @@ export class App {
     const caixa = el('article', 'relatorio');
     caixa.append(
       el('div', 'carimbo', 'Caso resolvido'),
-      el('h2', undefined, `Veredito — ${caso.titulo}`),
+      el('h2', undefined, `Veredito, ${caso.titulo}`),
       el('p', 'resolucao', relatorio.resolucao),
     );
     const prova = el('p', 'prova');
@@ -763,7 +763,7 @@ export class App {
     }
     caixa.append(lista);
     if (this.novoRecorde) {
-      caixa.append(el('p', 'novo-recorde', '★ Novo recorde neste caso — salvo no seu navegador.'));
+      caixa.append(el('p', 'novo-recorde', '★ Novo recorde neste caso, salvo no seu navegador.'));
     }
     const acoes = el('div', 'acoes');
     const proximo = CASOS.find((c) => c.numero === caso.numero + 1);

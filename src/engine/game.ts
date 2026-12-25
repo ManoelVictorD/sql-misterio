@@ -127,7 +127,7 @@ export function acusar(
   return {
     estado: { ...estado, acusacoesErradas: [...estado.acusacoesErradas, suspeitoId] },
     resultado: 'errada',
-    mensagem: 'Essa pessoa não é a culpada — as provas não fecham contra ela. Revise as pistas.',
+    mensagem: 'Essa pessoa não é a culpada, as provas não fecham contra ela. Revise as pistas.',
   };
 }
 

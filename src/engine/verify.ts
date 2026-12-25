@@ -78,7 +78,7 @@ export function verificarPista(result: QueryResult, pista: Pista): VerificacaoPi
         mensagem:
           'Os valores da coluna "' +
           esperada.nome +
-          '" não batem com a pista. Confira os filtros — talvez falte (ou sobre) um registro.',
+          '" não batem com a pista. Confira os filtros, talvez falte (ou sobre) um registro.',
         colunasFaltando: [],
       };
     }

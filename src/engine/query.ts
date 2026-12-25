@@ -242,7 +242,7 @@ export function validateQuery(sql: string): { ok: true } | { ok: false; error: s
   if (corpo.includes(';')) {
     return {
       ok: false,
-      error: 'Execute uma consulta por vez — remova o ";" do meio e deixe só o final (ou nenhum).',
+      error: 'Execute uma consulta por vez, remova o ";" do meio e deixe só o final (ou nenhum).',
     };
   }
 
@@ -260,7 +260,7 @@ export function validateQuery(sql: string): { ok: true } | { ok: false; error: s
   if (/\brecursive\b/i.test(semLiterais)) {
     return {
       ok: false,
-      error: 'WITH RECURSIVE não é permitido aqui — ele pode gerar linhas sem fim e travar a aba. Use SELECT/WHERE/JOIN sobre as tabelas do caso.',
+      error: 'WITH RECURSIVE não é permitido aqui, ele pode gerar linhas sem fim e travar a aba. Use SELECT/WHERE/JOIN sobre as tabelas do caso.',
     };
   }
 
@@ -273,7 +273,7 @@ export function validateQuery(sql: string): { ok: true } | { ok: false; error: s
     if (re.test(semLiterais)) {
       return {
         ok: false,
-        error: `A palavra "${palavra.toUpperCase()}" não é permitida aqui — só consultas de leitura (SELECT).`,
+        error: `A palavra "${palavra.toUpperCase()}" não é permitida aqui, só consultas de leitura (SELECT).`,
       };
     }
   }
@@ -299,14 +299,14 @@ export function validateQuery(sql: string): { ok: true } | { ok: false; error: s
   if (replaceCalls > MAX_REPLACE_CALLS) {
     return {
       ok: false,
-      error: `Muitos replace() encadeados (máximo de ${MAX_REPLACE_CALLS}) — isso pode gerar texto gigante e travar a aba.`,
+      error: `Muitos replace() encadeados (máximo de ${MAX_REPLACE_CALLS}), isso pode gerar texto gigante e travar a aba.`,
     };
   }
   const concatOps = (semLiterais.match(/\|\|/g) ?? []).length;
   if (concatOps > MAX_CONCAT_OPS) {
     return {
       ok: false,
-      error: `Muitas concatenações "||" (máximo de ${MAX_CONCAT_OPS}) — isso pode gerar texto gigante e travar a aba.`,
+      error: `Muitas concatenações "||" (máximo de ${MAX_CONCAT_OPS}), isso pode gerar texto gigante e travar a aba.`,
     };
   }
 
@@ -315,7 +315,7 @@ export function validateQuery(sql: string): { ok: true } | { ok: false; error: s
   if (forma.tableRefs > MAX_TABLE_REFS) {
     return {
       ok: false,
-      error: `Consulta com tabelas demais (máximo de ${MAX_TABLE_REFS} referências entre FROM e JOIN) — junções demais podem travar a aba.`,
+      error: `Consulta com tabelas demais (máximo de ${MAX_TABLE_REFS} referências entre FROM e JOIN), junções demais podem travar a aba.`,
     };
   }
   if (forma.selects > MAX_SELECTS) {
@@ -340,9 +340,9 @@ function sanitizarErro(e: unknown): string {
     // Erros do sql.js são do tipo 'near "X": syntax error' — seguros de exibir,
     // mas cortamos para no máximo 200 caracteres e removemos qualquer caminho.
     const msg = e.message.replace(/[A-Za-z]:\\[^\s"']+|\/[^\s"']+\//g, '').slice(0, 200);
-    return msg.length > 0 ? `Erro na consulta: ${msg}` : 'Erro na consulta — confira a sintaxe SQL.';
+    return msg.length > 0 ? `Erro na consulta: ${msg}` : 'Erro na consulta, confira a sintaxe SQL.';
   }
-  return 'Erro na consulta — confira a sintaxe SQL.';
+  return 'Erro na consulta, confira a sintaxe SQL.';
 }
 
 /** Corta célula gigante (texto/blob) antes de devolver/renderizar. */
