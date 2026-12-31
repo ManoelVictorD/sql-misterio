@@ -5,7 +5,7 @@
   },
   "description": "Mistério policial resolvido com SQL, em pt-BR — aprenda SQL investigando casos brasileiros.",
   "devDependencies": {
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
     "@vitest/coverage-v8": "5.1.2",
