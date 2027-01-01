@@ -58,3 +58,35 @@ estados de UI). O `src/style.css` virou a entrada da cascata, com
 único CSS no build. Prova de equivalência: a concatenação das três
 fatias reproduz o arquivo original byte a byte (diff vazio) e
 `tests/css-monolito.test.ts` trava o teto e a ordem dos imports.
+
+## Passada ESP-08 a ESP-14 de 2027-01-01 (A204)
+
+HEAD base: 44ef6ccbaa209901c15c155867c0e0209ea0bc3d. Praticas da
+A204 conferidas contra o codigo deste repo, superficie por
+superficie, sem presumir.
+
+- ESP-08 Desktop: N/A. Busca por electron, webview e BrowserWindow
+  em src, package.json e scripts: nenhum empacotamento desktop, o
+  jogo roda no navegador com SQLite em WebAssembly.
+- ESP-09 IoT/embarcado: N/A. Nenhum firmware, sensor ou processo em
+  aparelho; busca por firmware, mqtt e esp32 so devolve a matriz de
+  testes.
+- ESP-10 Cloud/DevOps/SRE: PASSA. Ensaio DiRT registrado em
+  docs/SLO.md com cenario de perda do artefato publicado e do
+  sql.js, regras de engajamento, parada imediata e papeis.
+- ESP-11 Seguranca ofensiva: N/A. Sem conta nem login: busca por
+  login e senha em src so acha narrativa de caso e comentario de que
+  a pagina nao tem login, logo nao ha bloqueio de conta a testar.
+- ESP-12 AppSec: PASSA. Revisao de desenho registrada aqui: a
+  decisao de rodar SQL do jogador so no banco local em memoria foi
+  conferida contra os requisitos de nao executar escrita, nao vazar
+  recorde de outro caso e nao travar a pagina com consulta pesada;
+  o modelo de risco em THREAT-MODEL.md cobre os tres, nenhum achado
+  aberto nesta passada.
+- ESP-13 Privacidade/LGPD: N/A. Sem controlador nem operador
+  tratando dado pessoal: recorde fica no localStorage de quem joga
+  e nenhum dado sai do navegador.
+- ESP-14 QA: PASSA. Cobertura de ramificacoes de verificarPista e
+  multiconjuntoIgual em tests/a204-ramificacoes.test.ts, com o
+  inventario de ramificacoes no cabecalho do arquivo; cobertura e
+  medida de exercicio, nao prova de correcao.
